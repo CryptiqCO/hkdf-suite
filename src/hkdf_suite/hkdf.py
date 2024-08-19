@@ -1,4 +1,4 @@
-"""RFC 5869 HKDF implementation using the standard library."""
+﻿"""RFC 5869 HKDF implementation using the standard library."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def extract(salt: Optional[bytes], ikm: bytes, *, hash_name: str = "sha256") -> 
 
 
 def expand(prk: bytes, info: bytes, length: int, *, hash_name: str = "sha256") -> bytes:
-    """HKDF-Expand."""
+    """HKDF-Expand (counter mode)."""
     hash_len = _hash_digest_size(hash_name)
     if length <= 0:
         raise ValueError("length must be positive")
@@ -46,3 +46,4 @@ def hkdf(
     """Full HKDF (Extract then Expand)."""
     prk = extract(salt, ikm, hash_name=hash_name)
     return expand(prk, info, length, hash_name=hash_name)
+
