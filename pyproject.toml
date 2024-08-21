@@ -1,11 +1,11 @@
-[build-system]
+﻿[build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "hkdf-suite"
 version = "0.1.0"
-description = "RFC 5869 HKDF helpers for tooling and demos."
+description = "RFC5869 HKDF helpers focused on readable demos for wallets and agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -22,3 +22,4 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
