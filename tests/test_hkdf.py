@@ -46,3 +46,8 @@ def test_full_roundtrip_deterministic() -> None:
     okm1 = hkdf(b"salt", b"ikm-long-enough-for-demo------------", info=b"app-v1", length=48)
     okm2 = hkdf(b"salt", b"ikm-long-enough-for-demo------------", info=b"app-v1", length=48)
     assert okm1 == okm2
+
+
+def test_extract_without_salt_matches_zero_salt() -> None:
+    ikm = b"ikm"
+    assert extract(None, ikm, hash_name="sha256") == extract(b"\x00" * 32, ikm, hash_name="sha256")
