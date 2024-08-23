@@ -23,3 +23,6 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
+## Safety
+
+HKDF does not authenticate peers; pair it with authenticated channels when coordinating agents.
