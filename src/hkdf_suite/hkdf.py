@@ -26,10 +26,10 @@ def expand(prk: bytes, info: bytes, length: int, *, hash_name: str = "sha256") -
     if length > 255 * hash_len:
         raise ValueError("length exceeds HKDF bound for chosen hash")
 
-    blocks_needed = (length + hash_len - 1) // hash_len
+    block_count = (length + hash_len - 1) // hash_len
     okm = bytearray()
     prev = b""
-    for counter in range(1, blocks_needed + 1):
+    for counter in range(1, block_count + 1):
         prev = hmac.new(prk, prev + info + bytes([counter]), hash_name).digest()
         okm.extend(prev)
     return bytes(okm[:length])
@@ -46,4 +46,5 @@ def hkdf(
     """Full HKDF (Extract then Expand)."""
     prk = extract(salt, ikm, hash_name=hash_name)
     return expand(prk, info, length, hash_name=hash_name)
+
 
